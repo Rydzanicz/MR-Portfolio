@@ -9,7 +9,7 @@
 
 .portfolio-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 48px;
 }
 
 .portfolio-title {
@@ -17,6 +17,7 @@
   font-weight: 700;
   background: linear-gradient(135deg, #27AE60, #2ECC71);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 16px;
 }
@@ -30,67 +31,304 @@
 .project-content {
   max-width: 1200px;
   margin: 0 auto;
+  animation: project-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Nawigacja projektów */
+@keyframes project-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 
-.project-navigation {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Wybór projektu — oś czasu z kartami */
+
+.project-switcher {
+  max-width: 1200px;
+  margin: 0 auto 64px;
+
+  &,
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.switcher-toolbar {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.switcher-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #8f8f8f;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  i {
+    color: #2ECC71;
+  }
+}
+
+.switcher-arrows {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.switcher-counter {
+  min-width: 64px;
+  color: #8f8f8f;
+  font-size: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    color: #e8e8e8;
+    font-weight: 700;
+  }
+}
+
+.switcher-arrow {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  gap: 20px;
-  margin-bottom: 60px;
-  flex-wrap: wrap;
-}
-
-.project-navigation-svg {
-  width: 100%;
-  max-width: 400px;
-  height: auto;
-}
-
-.project-tab {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(39, 174, 96, 0.2);
-  border-radius: 12px;
-  padding: 20px 24px;
+  width: 40px;
+  height: 40px;
+  color: #e0e0e0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
   cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #fff;
+    background: rgba(39, 174, 96, 0.2);
+    border-color: rgba(46, 204, 113, 0.5);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #2ECC71;
+    outline-offset: 2px;
+  }
 }
 
-.project-tab:hover {
-  transform: translateY(-4px);
-  border-color: rgba(39, 174, 96, 0.5);
-  box-shadow: 0 8px 25px rgba(39, 174, 96, 0.2);
+.switcher-tabs {
+  --tab-count: 4;
+  --active-index: 0;
+  --dot-size: 14px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tab-count), minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 4px;
 }
 
-.project-tab.active {
-  background: linear-gradient(
-    135deg,
-    rgba(39, 174, 96, 0.2),
-    rgba(46, 204, 113, 0.2)
-  );
-  border-color: #27AE60;
-  box-shadow: 0 8px 25px rgba(39, 174, 96, 0.3);
+/* Linia osi czasu łącząca kropki */
+.switcher-track {
+  position: absolute;
+  top: calc(4px + var(--dot-size) / 2 - 1px);
+  left: calc((100% - (var(--tab-count) - 1) * 20px) / var(--tab-count) / 2);
+  right: calc((100% - (var(--tab-count) - 1) * 20px) / var(--tab-count) / 2);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  pointer-events: none;
 }
 
-.tab-content {
+.switcher-progress {
+  display: block;
+  height: 100%;
+  width: calc(100% * var(--active-index) / (var(--tab-count) - 1));
+  background: linear-gradient(90deg, #27AE60, #2ECC71);
+  border-radius: inherit;
+  box-shadow: 0 0 12px rgba(46, 204, 113, 0.6);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.switcher-tab {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+
+    .tab-text,
+    .tab-logo {
+      outline: 2px solid #2ECC71;
+      outline-offset: 3px;
+    }
+  }
 }
 
-.company {
+.tab-dot {
+  position: relative;
+  z-index: 1;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  margin-bottom: 22px;
+  background: #121212;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.tab-logo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: -38px;
+  overflow: hidden;
+  background: #fff;
+  border: 3px solid #1d1d1d;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  filter: grayscale(0.85);
+  opacity: 0.75;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease,
+    opacity 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+.tab-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 160px;
+  padding: 54px 18px 22px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-period {
+  color: #2ECC71;
+  font-size: 12px;
   font-weight: 600;
-  font-size: 16px;
-  color: #e0e0e0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.period {
-  font-size: 14px;
-  color: #27AE60;
-  font-weight: 500;
+.tab-company {
+  color: #e8e8e8;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.tab-category {
+  color: #8f8f8f;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Stan po najechaniu */
+@media (hover: hover) {
+  .switcher-tab:not(.active):hover {
+    .tab-logo {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: translateY(-4px);
+    }
+
+    .tab-text {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(46, 204, 113, 0.35);
+      transform: translateY(-4px);
+    }
+
+    .tab-dot {
+      border-color: #2ECC71;
+    }
+  }
+}
+
+/* Etapy już „przebyte” na osi czasu */
+.switcher-tab.passed .tab-dot {
+  background: #27AE60;
+  border-color: #27AE60;
+}
+
+/* Aktywny projekt */
+.switcher-tab.active {
+  .tab-dot {
+    background: #2ECC71;
+    border-color: #2ECC71;
+    box-shadow:
+      0 0 0 5px rgba(46, 204, 113, 0.18),
+      0 0 16px rgba(46, 204, 113, 0.7);
+  }
+
+  .tab-logo {
+    filter: grayscale(0);
+    opacity: 1;
+    border-color: #2ECC71;
+    box-shadow: 0 10px 30px rgba(39, 174, 96, 0.45);
+    transform: translateY(-6px) scale(1.06);
+  }
+
+  .tab-text {
+    background: linear-gradient(
+      160deg,
+      rgba(39, 174, 96, 0.22),
+      rgba(46, 204, 113, 0.06)
+    );
+    border-color: rgba(46, 204, 113, 0.6);
+    box-shadow: 0 14px 40px rgba(39, 174, 96, 0.18);
+    transform: translateY(-6px);
+  }
+
+  .tab-category {
+    color: #c8e6d2;
+  }
 }
 
 /* Opis projektu */
@@ -103,11 +341,25 @@
   margin-bottom: 60px;
 }
 
+.project-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  color: #2ECC71;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  background: rgba(39, 174, 96, 0.12);
+  border: 1px solid rgba(39, 174, 96, 0.25);
+  border-radius: 999px;
+}
+
 .project-title {
   font-size: 32px;
   font-weight: 700;
+  line-height: 1.25;
   color: #e0e0e0;
-  margin-bottom: 20px;
+  margin: 0 0 20px;
 }
 
 .project-description {
@@ -117,6 +369,14 @@
   line-height: 1.7;
   color: #b0b0b0;
   margin-bottom: 32px;
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  li::marker {
+    color: #27AE60;
+  }
 }
 
 /* Technologie */
@@ -188,15 +448,17 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   transition: transform 0.3s ease;
+}
+
+.image-container:hover .project-image {
+  transform: scale(1.04);
 }
 
 .image-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(39, 174, 96, 0.8);
   display: flex;
   align-items: center;
@@ -271,7 +533,7 @@
   font-size: 20px;
 }
 
-/* Zakres obowiązków — nowy wygląd */
+/* Zakres obowiązków */
 
 .project-responsibilities {
   margin-bottom: 60px;
@@ -306,13 +568,6 @@
     letter-spacing: -0.025em;
   }
 
-  .responsibilities-header p {
-    margin: 0;
-    color: #999;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
   .responsibilities-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -324,16 +579,13 @@
     min-width: 0;
     padding: 26px;
     overflow: hidden;
-
     background: linear-gradient(
       135deg,
       rgba(39, 174, 96, 0.07),
       rgba(255, 255, 255, 0.02)
     );
-
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
-
     transition:
       transform 0.2s ease,
       border-color 0.2s ease,
@@ -374,7 +626,6 @@
     flex: 0 0 40px;
     width: 40px;
     height: 40px;
-
     color: #2ECC71;
     background: rgba(39, 174, 96, 0.1);
     border: 1px solid rgba(39, 174, 96, 0.16);
@@ -412,14 +663,19 @@
   }
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-responsibilities .responsibility-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(39, 174, 96, 0.35);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+}
+
 /* Podgląd zdjęć */
 
 .lightbox {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(0, 0, 0, 0.85);
   display: flex;
   align-items: center;
@@ -458,126 +714,94 @@
   color: #27AE60;
 }
 
-/* SVG — dotychczasowe pozycje i animacje */
+/* Tablet */
 
-.segment-1 {
-  top: 0;
-  left: 48%;
-  transform: rotate(-5deg);
-}
-
-.segment-2 {
-  top: 48%;
-  left: 48%;
-  transform: rotate(85deg);
-}
-
-.segment-3 {
-  top: 48%;
-  left: 0;
-  transform: rotate(175deg);
-}
-
-.segment-4 {
-  top: 0;
-  left: 0;
-  transform: rotate(265deg);
-}
-
-.segment-hovered-1 path:first-child,
-.segment-hovered-2 path:nth-child(2),
-.segment-hovered-3 path:nth-child(3),
-.segment-hovered-4 path:nth-child(4) {
-  transition: transform 0.3s, filter 0.3s;
-  filter: brightness(1.1) drop-shadow(0 4px 16px #333);
-  z-index: 10;
-}
-
-svg path {
-  transition:
-    transform 0.6s cubic-bezier(.22, 1, .36, 1),
-    filter 0.35s,
-    opacity 0.25s;
-  transform-origin: 50% 50%;
-}
-
-.segment-zoom {
-  transform: scaleY(5) scaleX(3);
-  filter: brightness(1.1) drop-shadow(0 18px 120px #111a);
-  z-index: 10;
-}
-
-.segment-base {
-  transition: opacity 0.4s ease-out;
-  opacity: 1;
-}
-
-.segment-base.segment-hidden {
-  opacity: 0;
-}
-
-.segment-image {
-  transition:
-    d 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    opacity 0.4s ease-out,
-    filter 0.3s ease;
-  opacity: 0;
-}
-
-.segment-image.segment-expanded {
-  transform: scaleY(1.3) scaleX(1.3);
-  opacity: 1;
-  filter:
-    drop-shadow(0 18px 120px rgba(0, 0, 0, 0.4))
-    brightness(1.1);
-}
-
-.segment-image:hover {
-  animation: pulse-glow 0.6s ease-out;
-}
-
-@keyframes pulse-glow {
-  0% {
-    filter: drop-shadow(0 0 0 rgba(39, 174, 96, 0));
+@media (max-width: 1024px) {
+  .switcher-tabs {
+    gap: 14px;
   }
 
-  50% {
-    filter:
-      drop-shadow(0 0 20px rgba(39, 174, 96, 0.6))
-      brightness(1.2);
+  .switcher-track {
+    left: calc((100% - (var(--tab-count) - 1) * 14px) / var(--tab-count) / 2);
+    right: calc((100% - (var(--tab-count) - 1) * 14px) / var(--tab-count) / 2);
   }
 
-  100% {
-    filter:
-      drop-shadow(0 8px 32px rgba(0, 0, 0, 0.4))
-      brightness(1.1);
+  .tab-text {
+    padding: 50px 12px 18px;
+  }
+
+  .tab-company {
+    font-size: 16px;
   }
 }
 
-svg {
-  overflow: visible;
-}
-
-/* Efekt najechania — nowe kafelki obowiązków */
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-responsibilities .responsibility-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(39, 174, 96, 0.35);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
-  }
-}
-
-/* Widok mobilny */
+/* Widok mobilny — siatka 2×2 */
 
 @media (max-width: 768px) {
   .portfolio-container {
     padding: 100px 20px 40px;
   }
 
+  .project-switcher {
+    margin-bottom: 44px;
+  }
+
+  .switcher-hint {
+    font-size: 12px;
+  }
+
+  .switcher-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 12px;
+  }
+
+  .switcher-track,
+  .tab-dot {
+    display: none;
+  }
+
+  .tab-logo {
+    width: 60px;
+    height: 60px;
+    margin-bottom: -30px;
+    border-radius: 16px;
+  }
+
+  .tab-text {
+    min-height: 136px;
+    padding: 40px 10px 16px;
+    border-radius: 14px;
+  }
+
+  .tab-company {
+    font-size: 15px;
+  }
+
+  .tab-category {
+    font-size: 12px;
+  }
+
+  .switcher-tab.active {
+    .tab-logo {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .tab-text {
+      transform: none;
+    }
+  }
+
   .project-overview {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .project-title {
+    font-size: 26px;
+  }
+
+  .project-description {
+    font-size: 16px;
   }
 
   .image-grid {
@@ -587,19 +811,6 @@ svg {
   .features-grid,
   .achievements-list {
     grid-template-columns: 1fr;
-  }
-
-  .project-navigation {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .project-navigation svg {
-    width: 58vw;
-    max-width: 300px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
   }
 
   .project-responsibilities {
@@ -619,5 +830,17 @@ svg {
     .responsibility-text {
       font-size: 15px;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-content {
+    animation: none;
+  }
+
+  .switcher-progress,
+  .tab-logo,
+  .tab-text {
+    transition: none;
   }
 }

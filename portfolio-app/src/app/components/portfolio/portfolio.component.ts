@@ -1,4 +1,4 @@
-import { Component, HostListener } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 interface Responsibility {
@@ -9,6 +9,8 @@ interface Responsibility {
 interface Project {
   id: string;
   company: string;
+  category: string;
+  logo: string;
   period: string;
   title: string;
   descriptionPoints: string[];
@@ -18,6 +20,7 @@ interface Project {
   achievements: string[];
   myResponsibilities?: Responsibility[];
   link?: string;
+  linkLabel?: string;
 }
 
 @Component({
@@ -30,12 +33,28 @@ interface Project {
 export class PortfolioComponent {
   activeProject = 'creditAgricole';
   selectedImage: string | null = null;
-  hoveredSegment: number | null = null;
+
+  private readonly roleIcons: Record<string, string> = {
+    Developer: 'fa-code',
+    Frontend: 'fa-desktop',
+    Backend: 'fa-server',
+    Integrator: 'fa-project-diagram',
+    Koordynator: 'fa-project-diagram',
+    Analityk: 'fa-search',
+    Mentor: 'fa-user-graduate',
+    Pomysłodawca: 'fa-lightbulb',
+    Twórca: 'fa-flask',
+    Projektant: 'fa-palette',
+    SEO: 'fa-chart-line',
+    Wolontariusz: 'fa-hands-helping'
+  };
 
   projects: Project[] = [
     {
       id: 'cinkciarz',
       company: 'Cinkciarz.pl',
+      category: 'Fintech · Pożyczki',
+      logo: 'assets/images/cinkciarz/logo.jpg',
       period: '2021 - 2024',
       title: 'Platforma Bankowa i Pożyczkowa',
 
@@ -81,38 +100,42 @@ export class PortfolioComponent {
         'Zoptymalizowano projekt do współpracy z zespołem mobilnym',
         'Obsługa ponad 10 000 aktywnych użytkowników'
       ],
-myResponsibilities: [
-  {
-    title: 'Frontend',
-    description:
-      'Przebudowa interfejsu użytkownika zgodnie z nowym wyglądem aplikacji'
-  },
-  {
-    title: 'Backend',
-    description:
-      'Tworzenie logiki backendowej obsługującej nowe funkcjonalności interfejsu'
-  },
-  {
-    title: 'Developer',
-    description:
-      'Diagnozowanie i poprawianie błędów w aplikacji'
-  },
-  {
-    title: 'Frontend',
-    description:
-      'Rozwój interfejsu systemowego i wdrażanie nowych funkcjonalności'
-  },
-  {
-    title: 'Backend',
-    description:
-      'Automatyzacja generowania dokumentów i ich wysyłki do klientów'
-  }
-],
+
+      myResponsibilities: [
+        {
+          title: 'Frontend',
+          description:
+            'Przebudowa interfejsu użytkownika zgodnie z nowym wyglądem aplikacji'
+        },
+        {
+          title: 'Backend',
+          description:
+            'Tworzenie logiki backendowej obsługującej nowe funkcjonalności interfejsu'
+        },
+        {
+          title: 'Developer',
+          description:
+            'Diagnozowanie i poprawianie błędów w aplikacji'
+        },
+        {
+          title: 'Frontend',
+          description:
+            'Rozwój interfejsu systemowego i wdrażanie nowych funkcjonalności'
+        },
+        {
+          title: 'Backend',
+          description:
+            'Automatyzacja generowania dokumentów i ich wysyłki do klientów'
+        }
+      ],
       link: 'https://cinkciarz.pl'
     },
+
     {
       id: 'goldentag',
       company: 'GoldenTag.pl',
+      category: 'E-commerce · Własny projekt',
+      logo: 'assets/images/goldenTag/Logo.png',
       period: '2025 - 2026',
       title: 'E-commerce i System Zarządzania',
 
@@ -153,43 +176,100 @@ myResponsibilities: [
         'Integracja z płatnościami online',
         'Automatyzacja wysyłki wiadomości e-mail i fakturowania'
       ],
-    myResponsibilities: [
-      {
-        title: 'Pomysłodawca',
-        description:
-          'Opracowanie pomysłu na produkt i koncepcji jego sprzedaży online'
-      },
-      {
-        title: 'Developer',
-        description:
-          'Samodzielne stworzenie sklepu internetowego wraz z backendem i interfejsem użytkownika'
-      },
-      {
-        title: 'Developer',
-        description:
-          'Wdrożenie personalizacji produktów, koszyka, obsługi zamówień i panelu administracyjnego'
-      },
-      {
-        title: 'Integrator',
-        description:
-          'Integracja sklepu z płatnościami online i usługami kurierskimi'
-      },
-      {
-        title: 'Developer',
-        description:
-          'Automatyzacja obsługi zamówień, fakturowania i wysyłki wiadomości do klientów'
-      },
-      {
-        title: 'Twórca',
-        description:
-          'Weryfikacja produktu w fazie testów i podjęcie decyzji o zakończeniu projektu na podstawie ich wyników'
-      }
-    ],
+
+      myResponsibilities: [
+        {
+          title: 'Pomysłodawca',
+          description:
+            'Opracowanie pomysłu na produkt i koncepcji jego sprzedaży online'
+        },
+        {
+          title: 'Developer',
+          description:
+            'Samodzielne stworzenie sklepu internetowego wraz z backendem i interfejsem użytkownika'
+        },
+        {
+          title: 'Developer',
+          description:
+            'Wdrożenie personalizacji produktów, koszyka, obsługi zamówień i panelu administracyjnego'
+        },
+        {
+          title: 'Integrator',
+          description:
+            'Integracja sklepu z płatnościami online i usługami kurierskimi'
+        },
+        {
+          title: 'Developer',
+          description:
+            'Automatyzacja obsługi zamówień, fakturowania i wysyłki wiadomości do klientów'
+        },
+        {
+          title: 'Twórca',
+          description:
+            'Weryfikacja produktu w fazie testów i podjęcie decyzji o zakończeniu projektu na podstawie ich wyników'
+        }
+      ]
+    },
+
+    {
+      id: 'ATS',
+      company: 'A Tacy Sami',
+      category: 'Projekt charytatywny · OPP',
+      logo: 'assets/images/ATS/logo-ats.png',
+      period: '2026',
+      title: 'Strona internetowa Stowarzyszenia „A\u00A0Tacy\u00A0Sami” z\u00A0Lubina',
+
+      descriptionPoints: [
+        'Stowarzyszenie „A Tacy Sami” to Organizacja Pożytku Publicznego z Lubina, która od 2008 roku wspiera dzieci i młodzież z niepełnosprawnościami.',
+        'Status OPP pozwala każdemu podatnikowi przekazać stowarzyszeniu 1,5% podatku w PIT bez żadnych dodatkowych kosztów – dlatego numer KRS i instrukcja są widoczne od razu na stronie głównej.',
+        'Jako OPP stowarzyszenie co roku publikuje sprawozdania z działalności – strona daje do nich łatwy dostęp, co buduje zaufanie darczyńców i partnerów.',
+        'Cele stowarzyszenia: rehabilitacja społeczna, integracja z lokalną społecznością, rozwijanie aktywności życiowej i zaradności podopiecznych oraz budowanie szacunku do osób z niepełnosprawnościami.',
+        'Zebrane środki finansują m.in. zajęcia na basenie, sekcje Boccii i Nordic Walking, wyjazdy krajoznawcze, leczenie, sprzęt rehabilitacyjny i obiady dla podopiecznych.'
+      ],
+
+      technologies: [
+        'Angular 19+',
+        'Angular SSR',
+        'TypeScript',
+        'SCSS',
+        'Java 21+',
+        'Spring Boot',
+        'SEO'
+      ],
+
+      features: [
+        'Sekcja 1,5% podatku z numerem KRS i przyciskiem „Kopiuj KRS”',
+        'Instrukcja „Jak przekazać?” z odnośnikiem do podatki.gov.pl',
+        'Sprawozdania roczne i wykres przychodów z lat 2018–2025',
+        'Aktualności z wydarzeń wraz z galeriami zdjęć',
+        'Statut, władze i partnerzy na osobnych podstronach',
+        'Dane rejestrowe i kontakt (KRS, REGON, NIP, konto) w stopce',
+        'Responsywny wygląd na telefonach i komputerach',
+        'SEO: renderowanie po stronie serwera i meta opisy'
+      ],
+
+      images: [
+        'assets/images/ATS/home.jpg',
+        'assets/images/ATS/o-nas.jpg',
+        'assets/images/ATS/sprawozdania.jpg'
+      ],
+
+      achievements: [
+        'Łatwiejsze przekazanie 1,5% podatku – KRS kopiowany jednym kliknięciem',
+        'Pełna jawność finansów – sprawozdania i przychody z 8 lat w jednym miejscu',
+        'Informowanie lokalnej społeczności o wydarzeniach i działaniach stowarzyszenia',
+        'Lepsza widoczność organizacji w Google dzięki SSR i meta opisom'
+      ],
+
+      link: 'https://atacysami.org/atacysami',
+      linkLabel: 'Zobacz stronę stowarzyszenia'
     },
 
     {
       id: 'creditAgricole',
       company: 'Crédit Agricole',
+      category: 'Bankowość · Integracje',
+      logo: 'assets/images/CA/logo.jpg',
       period: '2026 - obecnie',
       title: 'Integracja Systemów Bankowych i Komunikacja Międzysystemowa',
 
@@ -239,33 +319,33 @@ myResponsibilities: [
         {
           title: 'Developer',
           description:
-          'Utrzymanie i rozwój istniejącego systemu opartego na Java i Spring'
+            'Utrzymanie i rozwój istniejącego systemu opartego na Java i Spring'
         },
         {
           title: 'Developer',
           description:
-          'Tworzenie nowego systemu równolegle w trzech projektach i dostosowywanie prac do bieżących priorytetów'
+            'Tworzenie nowego systemu równolegle w trzech projektach i dostosowywanie prac do bieżących priorytetów'
         },
         {
           title: 'Developer',
           description:
-          'Wdrażanie pracowników do pracy z nowym systemem poprzez całościowe wyjaśnienie jego działania oraz udzielanie propozycji zakresu testów aplikacji'
+            'Wdrażanie pracowników do pracy z nowym systemem poprzez całościowe wyjaśnienie jego działania oraz udzielanie propozycji zakresu testów aplikacji'
         },
         {
           title: 'Developer',
           description:
-          'Dostosowywanie funkcjonalności systemów do zmieniających się wymagań biznesowych i ograniczeń po stronie systemu zewnętrznego'
+            'Dostosowywanie funkcjonalności systemów do zmieniających się wymagań biznesowych i ograniczeń po stronie systemu zewnętrznego'
         },
         {
           title: 'Developer',
           description:
-          'Analiza zgłoszonych błędów i uwag oraz ich samodzielna realizacja lub przekazywanie do odpowiednich osób w zespole, w zależności od aktualnego podziału prac'
+            'Analiza zgłoszonych błędów i uwag oraz ich samodzielna realizacja lub przekazywanie do odpowiednich osób w zespole, w zależności od aktualnego podziału prac'
           //napraw lub odrzucenie błędów które są niezgodne z aktualnym projketem bo on jest płynny
         },
         {
           title: 'Developer',
           description:
-          'Rozdzielanie pracy w trzech serwisach tworzących jeden proces: integracji z systemem zewnętrznym, zapisu danych w bazie i komunikacji przez Apache Kafka'
+            'Rozdzielanie pracy w trzech serwisach tworzących jeden proces: integracji z systemem zewnętrznym, zapisu danych w bazie i komunikacji przez Apache Kafka'
           // facade — pobiera dane z wielu systemów.
           // PP-generic — baza danych.
           // PP-kafka — pobiera dane i zapisuje je do bazy danych.
@@ -273,10 +353,9 @@ myResponsibilities: [
         {
           title: 'Analityk',
           description:
-          'Współpraca z zespołami zewnętrznymi, prezentowanie działania systemu i zbieranie uwag dotyczących jego rozwoju'
-            // 1 linia ataku zespółow zewnetrznbych. To ja odpowiadam na pytania
+            'Współpraca z zespołami zewnętrznymi, prezentowanie działania systemu i zbieranie uwag dotyczących jego rozwoju'
+          // 1 linia ataku zespółow zewnetrznbych. To ja odpowiadam na pytania
         },
-
         {
           title: 'Analityk',
           description:
@@ -290,47 +369,16 @@ myResponsibilities: [
       ],
 
       link: 'https://www.credit-agricole.pl/klienci-indywidualni'
-    },
-    {
-      id: 'ATS',
-      company: 'A Tacy Sami',
-      period: '2026 - 2026',
-      title: 'Strona internetowa Fundacji "A Tacy Sami"',
-
-      descriptionPoints: [
-        'Wspomaganie działalności fundacji "A Tacy Sami" w zakresie strony internetowej.',
-        'Zapewnienie przejrzystości dokumentacji oraz wsparcia technicznego dla fundacji.'
-      ],
-
-      technologies: [
-        'Java 21+',
-        'Spring Boot',
-        'Angular 19+'
-      ],
-
-      features: [
-        'Pobieranie plików ze sprawozdaniami',
-        'Przejrzysty dostęp do dokumentacji'
-      ],
-
-      images: [
-        'assets/images/ATS/logo.jpg'
-      ],
-
-      achievements: [
-        'Udostępniono pliki ze sprawozdaniami do pobrania',
-        'Zapewniono przejrzysty dostęp do dokumentacji'
-      ],
-
-      link: 'https://a-tacy-sami.lm.r.appspot.com/atacysami/o-nas'
     }
   ];
 
+  get activeIndex(): number {
+    const index = this.projects.findIndex(project => project.id === this.activeProject);
+    return index < 0 ? 0 : index;
+  }
+
   get currentProject(): Project {
-    return (
-      this.projects.find(project => project.id === this.activeProject)
-      || this.projects[0]
-    );
+    return this.projects[this.activeIndex];
   }
 
   get currentResponsibilities(): Responsibility[] {
@@ -346,6 +394,44 @@ myResponsibilities: [
     this.activeProject = projectId;
   }
 
+  selectByOffset(offset: number): void {
+    const count = this.projects.length;
+    const next = (this.activeIndex + offset + count) % count;
+    this.activeProject = this.projects[next].id;
+  }
+
+  onTabKeydown(event: KeyboardEvent): void {
+    const keys: Record<string, number> = {
+      ArrowRight: 1,
+      ArrowDown: 1,
+      ArrowLeft: -1,
+      ArrowUp: -1
+    };
+
+    if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault();
+      const index = event.key === 'Home' ? 0 : this.projects.length - 1;
+      this.activeProject = this.projects[index].id;
+      this.focusActiveTab(event);
+      return;
+    }
+
+    const offset = keys[event.key];
+    if (offset) {
+      event.preventDefault();
+      this.selectByOffset(offset);
+      this.focusActiveTab(event);
+    }
+  }
+
+  roleIcon(title: string): string {
+    return this.roleIcons[title] ?? 'fa-file-alt';
+  }
+
+  pad(value: number): string {
+    return value < 10 ? `0${value}` : `${value}`;
+  }
+
   openImage(imageUrl: string): void {
     this.selectedImage = imageUrl;
   }
@@ -354,18 +440,10 @@ myResponsibilities: [
     this.selectedImage = null;
   }
 
-  isMobile(): boolean {
-    return window.innerWidth <= 768;
-  }
-
-  isDesktop(): boolean {
-    return !this.isMobile();
-  }
-
-  @HostListener('window:resize')
-  onResize(): void {
-    if (this.isDesktop()) {
-      this.hoveredSegment = null;
-    }
+  private focusActiveTab(event: KeyboardEvent): void {
+    const list = event.currentTarget as HTMLElement | null;
+    setTimeout(() => {
+      list?.querySelector<HTMLButtonElement>(`#tab-${this.activeProject}`)?.focus();
+    });
   }
 }
